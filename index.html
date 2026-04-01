@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEE'D — By Tala</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* =====================
+     CSS VARIABLES — edit colors here!
+     ===================== */
+  :root {
+    --black: #0a0a0a;        /* main dark color */
+    --white: #f8f6f2;        /* background / off-white */
+    --stone: #e8e4de;        /* light section bg */
+    --warm: #c9c1b4;         /* mid tone */
+    --accent: #8b7355;       /* brand accent — change this for a new look! */
+    --muted: #6b6358;        /* muted text */
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(248,246,242,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .logo span { font-style: italic; color: var(--accent); }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav ul a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--black); }
+  .nav-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 0.5px solid var(--black);
+    padding: 0.6rem 1.4rem;
+    color: var(--black);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--black); color: var(--white); }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 3rem;
+  }
+  .hero-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 9vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 2;
+    max-width: 320px;
+    margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--black); }
+  .hero-right {
+    background: var(--stone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stamp {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .floating-label {
+    position: absolute;
+    top: 3rem;
+    right: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ===================== MARQUEE ===================== */
+  .marquee-wrap {
+    background: var(--black);
+    color: var(--white);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0 3rem;
+    opacity: 0.7;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===================== STORY ===================== */
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+  .story-img {
+    background: #d4cfc8;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
+  .story-caption {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .story-content {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+  .story-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  .story-title em { font-style: italic; }
+  .story-text {
+    font-size: 0.78rem;
+    line-height: 2.1;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+  .story-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ===================== PRODUCTS ===================== */
+  .products {
+    padding: 8rem 3rem;
+    background: var(--white);
+  }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .products-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card { cursor: pointer; }
+  .product-img {
+    aspect-ratio: 3/4;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img { transform: scale(1.02); }
+  .product-card:nth-child(1) .product-img { background: #e8e2d9; }
+  .product-card:nth-child(2) .product-img { background: #d4cfc8; }
+  .product-card:nth-child(3) .product-img { background: #1a1a1a; }
+  .product-tee-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+  }
+  .product-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.3rem 0.7rem;
+  }
+  .product-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price { font-size: 0.75rem; color: var(--muted); }
+  .product-sizes {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--warm);
+    text-transform: uppercase;
+  }
+
+  /* ===================== PHILOSOPHY ===================== */
+  .philosophy {
+    background: var(--black);
+    color: var(--white);
+    padding: 10rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .phil-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25vw;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: white;
+    line-height: 1;
+  }
+  .phil-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2.5rem;
+  }
+  .phil-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+  .phil-quote em { font-style: italic; color: var(--accent); }
+  .phil-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 2;
+  }
+  .btn-outline-white {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 0.5px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.7);
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-outline-white:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+  /* ===================== NEWSLETTER ===================== */
+  .newsletter {
+    padding: 8rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--stone);
+  }
+  .nl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .nl-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 2.5rem;
+    line-height: 2;
+  }
+  .nl-form { display: flex; max-width: 480px; width: 100%; }
+  .nl-input {
+    flex: 1;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 1rem 1.5rem;
+    border: 0.5px solid var(--black);
+    background: transparent;
+    color: var(--black);
+    outline: none;
+  }
+  .nl-input::placeholder { color: var(--warm); }
+  .nl-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .nl-btn:hover { background: var(--accent); }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem 3rem 2rem;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+  }
+  .footer-logo span { font-style: italic; color: var(--accent); }
+  .footer-links { display: flex; gap: 4rem; }
+  .footer-col h4 {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.8rem; }
+  .footer-col ul a {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--white); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 4rem 1.5rem 3rem; }
+    .story { grid-template-columns: 1fr; }
+    .story-img { min-height: 40vh; }
+    .story-content { padding: 4rem 1.5rem; }
+    .products { padding: 5rem 1.5rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { flex-direction: column; gap: 3rem; }
+    .footer-links { flex-direction: column; gap: 2rem; }
+    .newsletter { padding: 5rem 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 4.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">TEE<span>'D</span></a>
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#newsletter">Journal</a></li>
+  </ul>
+  <button class="nav-cta">Get TEE'd</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Est. 2025 — Abu Dhabi</p>
+    <h1 class="hero-title">You've<br>been<br><em>TEE'd</em></h1>
+    <p class="hero-sub">Minimal by design. Intentional by nature. Each piece is a mark — worn by those who understand that the quietest statement speaks loudest.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#shop">Shop the drop</a>
+      <button class="btn-ghost" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Our story →</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg width="260" height="300" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 20 L20 70 L50 90 L50 270 L210 270 L210 90 L240 70 L180 20 C175 35 155 45 130 45 C105 45 85 35 80 20Z" fill="#1a1a1a"/>
+      <text x="130" y="165" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="28" font-weight="300" font-style="italic" fill="#c9c1b4" letter-spacing="3">TEE'D</text>
+      <text x="130" y="185" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="6" font-weight="300" fill="#6b6358" letter-spacing="4">BY TALA</text>
+    </svg>
+    <span class="floating-label">Drop 001</span>
+    <span class="hero-stamp">Woven with intent</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Minimal</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Intentional</span><span class="marquee-item">·</span>
+    <span class="marquee-item">TEE'd by Tala</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Get TEE'd</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Drop 001</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Abu Dhabi</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Stay TEE'd</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Minimal</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Intentional</span><span class="marquee-item">·</span>
+    <span class="marquee-item">TEE'd by Tala</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Get TEE'd</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Drop 001</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Abu Dhabi</span><span class="marquee-item">·</span>
+    <span class="marquee-item">Stay TEE'd</span><span class="marquee-item">·</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-img">
+    <svg width="200" height="230" viewBox="0 0 200 230" fill="none">
+      <path d="M55 15 L10 55 L35 72 L35 205 L165 205 L165 72 L190 55 L145 15 C141 27 124 35 100 35 C76 35 59 27 55 15Z" fill="#f8f6f2"/>
+      <text x="100" y="125" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="300" font-style="italic" fill="#8b7355" letter-spacing="2">TEE'D</text>
+      <text x="100" y="142" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5" font-weight="300" fill="#c9c1b4" letter-spacing="3">BY TALA</text>
+    </svg>
+    <p class="story-caption">Tala Darweesh — Founder</p>
+  </div>
+  <div class="story-content">
+    <p class="section-label">The story behind the stamp</p>
+    <h2 class="story-title">They called her<br><em>Tee.</em><br>She made it<br>mean something.</h2>
+    <p class="story-text">For as long as Tala Darweesh can remember, she's been Tee. Not just a nickname — a mark. TEE'D was born from the belief that a t-shirt is never just a t-shirt. It's the first thing the world sees. It's a decision. A declaration. Each piece in our collection is designed to do exactly that — quietly, confidently, without needing to shout.</p>
+    <p class="story-sig">— Tee</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="shop">
+  <div class="products-header">
+    <h2 class="products-title">Drop 001</h2>
+    <button class="btn-ghost">View all pieces →</button>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+          <path d="M35 8 L5 32 L20 42 L20 128 L100 128 L100 42 L115 32 L85 8 C82 17 73 22 60 22 C47 22 38 17 35 8Z" fill="#f8f6f2" stroke="#c9c1b4" stroke-width="0.5"/>
+          <text x="60" y="78" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" font-style="italic" fill="#8b7355" letter-spacing="1">TEE'D</text>
+        </svg>
+        <span class="product-tee-label">The Classic</span>
+        <span class="product-badge">New</span>
+      </div>
+      <p class="product-name">The Stamp Tee — Ivory</p>
+      <div class="product-meta">
+        <span class="product-price">AED 180</span>
+        <span class="product-sizes">XS – 3XL</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+          <path d="M35 8 L5 32 L20 42 L20 128 L100 128 L100 42 L115 32 L85 8 C82 17 73 22 60 22 C47 22 38 17 35 8Z" fill="#c9c1b4" stroke="#a09080" stroke-width="0.5"/>
+          <text x="60" y="75" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" font-style="italic" fill="#0a0a0a" letter-spacing="1">TEE'D</text>
+          <text x="60" y="88" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="4" fill="#6b6358" letter-spacing="3">BY TALA</text>
+        </svg>
+        <span class="product-tee-label">Oversized</span>
+      </div>
+      <p class="product-name">The Stamp Tee — Stone</p>
+      <div class="product-meta">
+        <span class="product-price">AED 180</span>
+        <span class="product-sizes">XS – 3XL</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+          <path d="M35 8 L5 32 L20 42 L20 128 L100 128 L100 42 L115 32 L85 8 C82 17 73 22 60 22 C47 22 38 17 35 8Z" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+          <text x="60" y="78" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" font-style="italic" fill="#c9c1b4" letter-spacing="1">TEE'D</text>
+        </svg>
+        <span class="product-tee-label" style="color:#e8e2d9;">Cropped</span>
+        <span class="product-badge">Limited</span>
+      </div>
+      <p class="product-name">The Stamp Tee — Noir</p>
+      <div class="product-meta">
+        <span class="product-price">AED 180</span>
+        <span class="product-sizes">XS – 3XL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="phil-bg">T</div>
+  <p class="phil-label">The TEE'D philosophy</p>
+  <h2 class="phil-quote">Wear it like a<br><em>stamp.</em> Not a<br>statement.</h2>
+  <p class="phil-sub">We don't do loud. We don't do trends. We do pieces that feel like you on your best day — the version of you that already knew who you were.</p>
+  <button class="btn-outline-white">Read the manifesto</button>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <p class="section-label">Join the inner circle</p>
+  <h2 class="nl-title">Get TEE'd first.</h2>
+  <p class="nl-sub">Drop alerts, early access, and notes from Tee — straight to your inbox.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com" />
+    <button class="nl-btn">Join</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">TEE<span>'D</span></div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">All tees</a></li>
+          <li><a href="#">Collaborations</a></li>
+          <li><a href="#">Archive</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#">Our story</a></li>
+          <li><a href="#">The journal</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Sizing guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact Tee</a></li>
+          <li><a href="#">Shipping & returns</a></li>
+          <li><a href="#">Care guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 TEE'D by Tala Darweesh. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
